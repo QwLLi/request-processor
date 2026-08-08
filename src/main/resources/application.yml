@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: request-processor
+  datasource:
+    url: jdbc:postgresql://localhost:5432/request_processor
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      acks: all
+      retries: 3
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+
+server:
+  port: 8081
+
+outbox:
+  batch-size: 50
+  delay-ms: 1000
+
+logging:
+  level:
+    com.example.requestprocessor: INFO
+    org.springframework.kafka: WARN
+    org.apache.kafka: WARN
